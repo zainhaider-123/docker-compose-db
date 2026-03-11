@@ -1,16 +1,22 @@
-version: "3"
 services:
   db:
-    image: mysql:latest
-    restart: always
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+
+    ports:
+      - "3306:3306"
+
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: mysql
       MYSQL_USER: root
       MYSQL_PASSWORD: root
-    ports:
-      - 3306:3306
-    volumes:
-      - ./mysql:/var/lib/mysql
 
-# DATABASE_URL=mysql://root:root@localhost:3306/mysql
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
+
+    # DATABASE_URL=mysql://root:root@localhost:3306/mysql
